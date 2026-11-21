@@ -6,4 +6,5 @@ pytest_plugins = [
     "tests.fixtures.journal_fixtures",
     "tests.fixtures.datetime_fixtures",
     "tests.fixtures.folder_fixtures",
+    "tests.fixtures.voice_contribution_fixtures",
 ]

@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from src.journal.domain.contribution import VoiceContribution
+from src.journal.domain.contribution import Contribution
 from src.journal.domain.journal_entry import JournalEntry
 
 
@@ -13,16 +13,16 @@ def journal_entry() -> JournalEntry:
 
 
 @pytest.fixture
-def sample_voice_contribution() -> VoiceContribution:
-    """Mock voice contribution for testing."""
-    return Mock(spec=VoiceContribution)
+def sample_contribution() -> Contribution:
+    """Mock contribution for testing."""
+    return Mock(spec=Contribution)
 
 
 @pytest.fixture
 def journal_entry_with_contribution(
     journal_entry: JournalEntry,
-    sample_voice_contribution: VoiceContribution,
+    sample_contribution: Contribution,
 ) -> JournalEntry:
-    """A journal entry containing a voice contribution."""
-    journal_entry.add_voice_contribution(sample_voice_contribution)
+    """A journal entry containing a contribution."""
+    journal_entry.add_contribution(sample_contribution)
     return journal_entry
