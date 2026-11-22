@@ -145,8 +145,7 @@ Example:
 def process_audio_example(
     audio_path: Path,
     sample_rate: int,
-) -> Transcript:
-    ...
+) -> Transcript: ...
 ```
 
 Static type checking should be used to detect type inconsistencies before runtime. Pyright or mypy may be used for this purpose **(TBD)**. The project should use a consistent type-checking configuration.
@@ -237,11 +236,10 @@ Test functions should follow a predictable behavioural pattern:
 Examples:
 
 ```python
-def test_audio_processor_with_invalid_file_raises_value_error():
-    ...
+def test_audio_processor_with_invalid_file_raises_value_error(): ...
 
-def test_transcriber_returns_valid_transcript_on_success():
-    ...
+
+def test_transcriber_returns_valid_transcript_on_success(): ...
 ```
 
 ### TypeScript

@@ -18,3 +18,7 @@ build/
 
 # Tree from "tree /F > tree.txt"
 tree.txt
+
+
+# Private ODEN data
+/data/private/

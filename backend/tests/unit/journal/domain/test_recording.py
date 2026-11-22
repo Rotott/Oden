@@ -9,9 +9,9 @@ from src.journal.domain.recording import Recording
 
 
 def test_recording_has_expected_attributes(recording):
-    assert recording.storage_key == "recordings/test-recording.wav"
     assert recording.duration_seconds == 120.5
     assert recording.sample_rate == 44100
+    assert recording.channel_count == 1
     assert recording.audio_format == "wav"
 
 
@@ -23,16 +23,16 @@ def test_recording_has_default_values(recording):
 
 def test_recording_gets_unique_id():
     first = Recording(
-        storage_key="recordings/first.wav",
         duration_seconds=10.0,
         sample_rate=44100,
+        channel_count=1,
         audio_format="wav",
     )
 
     second = Recording(
-        storage_key="recordings/second.wav",
         duration_seconds=10.0,
         sample_rate=44100,
+        channel_count=1,
         audio_format="wav",
     )
 
@@ -46,16 +46,16 @@ def test_recording_gets_unique_id():
 
 def test_recordings_get_independent_timestamps():
     first = Recording(
-        storage_key="recordings/first.wav",
         duration_seconds=10.0,
         sample_rate=44100,
+        channel_count=1,
         audio_format="wav",
     )
 
     second = Recording(
-        storage_key="recordings/second.wav",
         duration_seconds=10.0,
         sample_rate=44100,
+        channel_count=1,
         audio_format="wav",
     )
 
