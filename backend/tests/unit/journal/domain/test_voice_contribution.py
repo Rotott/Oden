@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from src.journal.domain.contribution import Contribution
+from backend.src.journal.domain.base_contribution import BaseContribution
 from src.journal.domain.recording import Recording
 from src.journal.domain.transcription import Transcription
 from src.journal.domain.voice_contribution import VoiceContribution
@@ -12,7 +12,7 @@ from src.journal.domain.voice_contribution import VoiceContribution
 
 
 def test_voice_contribution_has_default_values(voice_contribution):
-    assert isinstance(voice_contribution, Contribution)
+    assert isinstance(voice_contribution, BaseContribution)
     assert isinstance(voice_contribution.id, UUID)
     assert isinstance(voice_contribution.recording, Recording)
 

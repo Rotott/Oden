@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from src.journal.domain.contribution import Contribution
+from backend.src.journal.domain.base_contribution import BaseContribution
 
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
@@ -15,7 +15,7 @@ def test_contribution_has_default_values(contribution):
 def test_contribution_accepts_custom_id():
     custom_id = uuid4()
 
-    contribution = Contribution(id=custom_id)
+    contribution = BaseContribution(id=custom_id)
 
     assert contribution.id == custom_id
 
@@ -24,8 +24,8 @@ def test_contribution_accepts_custom_id():
 # UUID generation
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
 def test_each_contribution_gets_unique_id():
-    first = Contribution()
-    second = Contribution()
+    first = BaseContribution()
+    second = BaseContribution()
 
     assert first.id != second.id
 
@@ -38,7 +38,7 @@ def test_contribution_created_at_is_datetime(contribution):
 
 
 def test_contributions_have_independent_timestamps():
-    first = Contribution()
-    second = Contribution()
+    first = BaseContribution()
+    second = BaseContribution()
 
     assert first.created_at is not second.created_at

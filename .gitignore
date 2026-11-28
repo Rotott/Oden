@@ -16,9 +16,13 @@ node_modules/
 dist/
 build/
 
+# Private ODEN data
+/data/private/
+
+#Dir for testing and playing around with code/files/scripts etc
+/scratch
+
 # Tree from "tree /F > tree.txt"
 tree.txt
 
 
-# Private ODEN data
-/data/private/

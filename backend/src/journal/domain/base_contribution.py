@@ -7,7 +7,7 @@ from src.journal.domain.utils import utc_now
 
 
 @dataclass
-class Contribution(ABC):
+class BaseContribution(ABC):
     """Abstract base class for journal contributions."""
 
     id: UUID = field(default_factory=uuid4)

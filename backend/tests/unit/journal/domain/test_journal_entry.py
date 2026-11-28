@@ -2,7 +2,7 @@ from datetime import datetime
 from unittest.mock import Mock
 from uuid import UUID, uuid4
 
-from src.journal.domain.contribution import Contribution
+from backend.src.journal.domain.base_contribution import BaseContribution
 from src.journal.domain.journal_entry import JournalEntry
 
 
@@ -88,8 +88,8 @@ def test_add_contribution_increases_collection_count(
 
 
 def test_add_multiple_contributions(journal_entry):
-    first = Mock(spec=Contribution)
-    second = Mock(spec=Contribution)
+    first = Mock(spec=BaseContribution)
+    second = Mock(spec=BaseContribution)
 
     journal_entry.add_contribution(first)
     journal_entry.add_contribution(second)
@@ -114,8 +114,8 @@ def test_add_contribution_updates_timestamp(
 
 
 def test_add_multiple_contributions_updates_timestamp(journal_entry):
-    first = Mock(spec=Contribution)
-    second = Mock(spec=Contribution)
+    first = Mock(spec=BaseContribution)
+    second = Mock(spec=BaseContribution)
 
     journal_entry.add_contribution(first)
     first_updated_at = journal_entry.updated_at

@@ -1,9 +1,9 @@
 import pytest
 
-from src.journal.domain.contribution import Contribution
+from backend.src.journal.domain.base_contribution import BaseContribution
 
 
 @pytest.fixture
-def contribution() -> Contribution:
+def contribution() -> BaseContribution:
     """A fresh contribution."""
-    return Contribution()
+    return BaseContribution()
