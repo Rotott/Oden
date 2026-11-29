@@ -1,8 +1,8 @@
 from unittest.mock import Mock
 
 import pytest
+from src.journal.domain.base_contribution import BaseContribution
 
-from backend.src.journal.domain.base_contribution import BaseContribution
 from src.journal.domain.journal_entry import JournalEntry
 
 

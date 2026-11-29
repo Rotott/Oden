@@ -1,6 +1,5 @@
 import pytest
-
-from backend.src.journal.domain.base_contribution import BaseContribution
+from src.journal.domain.base_contribution import BaseContribution
 
 
 @pytest.fixture

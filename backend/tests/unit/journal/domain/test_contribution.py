@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from backend.src.journal.domain.base_contribution import BaseContribution
+from src.journal.domain.base_contribution import BaseContribution
 
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*

@@ -40,12 +40,11 @@ sequenceDiagram
     Contribution-->>VoiceService: VoiceContribution
 
     par Transcription processing
-        VoiceService->>STTPort: transcribe(pcm_audio, metadata)
-        STTPort->>STT: transcribe(input)
+        VoiceService->>STT: transcribe(pcm_audio, metadata)
+        Note over STT: Implements STTProvider
 
         alt Transcription successful
-            STT-->>STTPort: STTResult
-            STTPort-->>VoiceService: STTResult
+            STT-->>VoiceService: STTResult
             VoiceService->>Transcription: Create Transcription from STTResult
             Transcription-->>VoiceService: Transcription
             VoiceService->>Contribution: Set transcription
