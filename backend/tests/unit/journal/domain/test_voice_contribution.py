@@ -2,7 +2,6 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from src.journal.domain.base_contribution import BaseContribution
-
 from src.journal.domain.recording import Recording
 from src.journal.domain.transcription import Transcription
 from src.journal.domain.voice_contribution import VoiceContribution

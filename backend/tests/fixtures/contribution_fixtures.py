@@ -1,4 +1,5 @@
 import pytest
+
 from src.journal.domain.base_contribution import BaseContribution
 
 

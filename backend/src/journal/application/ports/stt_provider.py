@@ -18,3 +18,6 @@ class STTProvider(Protocol):
             STTError: If transcription fails or cannot be completed.
         """
         ...
+
+
+# TODO: Add tests for this port

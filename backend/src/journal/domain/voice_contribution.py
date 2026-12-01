@@ -1,7 +1,6 @@
 from dataclasses import dataclass, field
 
 from src.journal.domain.base_contribution import BaseContribution
-
 from src.journal.domain.recording import Recording
 from src.journal.domain.transcription import Transcription
 

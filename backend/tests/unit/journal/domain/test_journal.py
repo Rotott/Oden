@@ -13,7 +13,7 @@ def test_journal_has_default_values(journal):
     assert isinstance(journal.id, UUID)
     assert journal.name == "My Journal"
     assert journal.folders == []
-    assert journal.entries == []
+    assert journal.unsorted_entries == []
 
 
 def test_journal_accepts_custom_name():
@@ -44,7 +44,7 @@ def test_journal_starts_with_empty_folders(journal):
 
 
 def test_journal_starts_with_empty_entries(journal):
-    assert journal.entries == []
+    assert journal.unsorted_entries == []
 
 
 def test_journals_have_independent_folder_collections():
@@ -58,7 +58,7 @@ def test_journals_have_independent_entry_collections():
     first = Journal()
     second = Journal()
 
-    assert first.entries is not second.entries
+    assert first.unsorted_entries is not second.unsorted_entries
 
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
@@ -108,9 +108,9 @@ def test_add_entry_adds_entry_to_journal(
     journal,
     sample_journal_entry,
 ):
-    journal.add_entry(sample_journal_entry)
+    journal.add_unsorted_entry(sample_journal_entry)
 
-    assert sample_journal_entry in journal.entries
+    assert sample_journal_entry in journal.unsorted_entries
 
 
 def test_add_entry_increases_entry_count(
@@ -118,10 +118,10 @@ def test_add_entry_increases_entry_count(
     sample_journal_entry,
 ):
 
-    pre = len(journal.entries)
-    journal.add_entry(sample_journal_entry)
+    pre = len(journal.unsorted_entries)
+    journal.add_unsorted_entry(sample_journal_entry)
 
-    assert len(journal.entries) == pre + 1
+    assert len(journal.unsorted_entries) == pre + 1
 
 
 def test_add_multiple_entries(journal):
@@ -132,13 +132,13 @@ def test_add_multiple_entries(journal):
     first_entry = Mock(spec=JournalEntry)
     second_entry = Mock(spec=JournalEntry)
 
-    pre = len(journal.entries)
-    journal.add_entry(first_entry)
-    journal.add_entry(second_entry)
+    pre = len(journal.unsorted_entries)
+    journal.add_unsorted_entry(first_entry)
+    journal.add_unsorted_entry(second_entry)
 
-    assert len(journal.entries) == pre + 2
-    assert first_entry in journal.entries
-    assert second_entry in journal.entries
+    assert len(journal.unsorted_entries) == pre + 2
+    assert first_entry in journal.unsorted_entries
+    assert second_entry in journal.unsorted_entries
 
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
@@ -153,14 +153,14 @@ def test_adding_folder_does_not_affect_entries(
     journal.add_folder(sample_folder)
 
     assert journal.folders == [sample_folder]
-    assert journal.entries == []
+    assert journal.unsorted_entries == []
 
 
 def test_adding_entry_does_not_affect_folders(
     journal,
     sample_journal_entry,
 ):
-    journal.add_entry(sample_journal_entry)
+    journal.add_unsorted_entry(sample_journal_entry)
 
-    assert journal.entries == [sample_journal_entry]
+    assert journal.unsorted_entries == [sample_journal_entry]
     assert journal.folders == []
