@@ -4,6 +4,12 @@ erDiagram
     JOURNALS {
         UUID id PK
         VARCHAR name
+        VARCHAR user_type_id FK
+    }
+
+    USER_TYPES{
+        VARCHAR id PK "e.g agent or human"
+        VARCHAR name
     }
 
     FOLDERS {
@@ -65,6 +71,7 @@ erDiagram
 
     JOURNALS ||--o{ FOLDERS : contains
     JOURNALS ||--o{ JOURNAL_ENTRIES : contains
+    USER_TYPES ||--o{ JOURNALS : classifies
     FOLDERS ||--o{ JOURNAL_ENTRIES : organizes
 
     JOURNAL_ENTRIES ||--o{ CONTRIBUTIONS : contains

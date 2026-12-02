@@ -19,7 +19,7 @@ sequenceDiagram
     participant DB as SQLite Database
     participant FS as Local Filesystem
 
-    rect rgb(235, 242, 255)
+    rect rgba(0, 0, 0, 0.28)
         Note over Config,Container: APPLICATION STARTUP / DEPENDENCY INJECTION
 
         Config->>Container: Load configuration
@@ -32,7 +32,7 @@ sequenceDiagram
         Note over UC,Audio: Application service depends on ports.<br/>Concrete adapters are injected at startup.
     end
 
-    rect rgb(235, 250, 240)
+    rect rgb(0, 0, 0, 0.28)
         Note over User,FS: AUDIO RECORDING AND PERSISTENCE
 
         User->>UI: Record audio

@@ -11,6 +11,9 @@ class STTError(Exception):
 class STTProvider(Protocol):
     """Port defining the application-facing STT interface."""
 
+    def get_STTInput(self) -> STTInput:
+        "A getter for the associsated STTInput object"
+
     def transcribe(self, audio: STTInput) -> STTResult:
         """Transcribe audio and return a standardized result.
 
@@ -19,5 +22,6 @@ class STTProvider(Protocol):
         """
         ...
 
+    
 
 # TODO: Add tests for this port

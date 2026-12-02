@@ -13,5 +13,6 @@ class STTInput:
     """
 
     pcm_samples: NDArray[np.int16]
+    #audio_format: STTSupportedAudioFormat
     sample_rate: int
     language: Language | None = None
