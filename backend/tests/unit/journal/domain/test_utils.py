@@ -32,9 +32,11 @@ def test_utc_now_returns_timezone_aware_datetime():
 
 
 def test_utc_now_has_zero_utc_offset():
-    result = utc_now()
+    result: datetime = utc_now()
+    offset = result.utcoffset()
 
-    assert result.utcoffset().total_seconds() == 0
+    assert offset is not None
+    assert offset.total_seconds() == 0
 
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
