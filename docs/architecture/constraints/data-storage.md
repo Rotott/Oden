@@ -19,6 +19,17 @@ Personal data generated or collected by ODEN shall be stored locally by default.
 
 Core functionality shall not require cloud storage for access to personal data.
 
+ODEN uses the repository's `data/` directory as its initial project data root.
+
+Data is separated into two categories:
+
+- `data/public/`: Non-sensitive project resources that may be version-controlled. See data directory [README](../../../data/public/examples/README.md) for more info
+- `data/private/`: Personal and runtime data excluded from version control.
+
+The directory organization and specific storage conventions are defined in the [Data and Storage documentation](../../data/data-and-storage.md).
+
+The use of a shared parent directory does not imply that private data is eligible for version control or public distribution.
+
 ## External storage
 
 External or cloud storage may be supported as an optional feature.
