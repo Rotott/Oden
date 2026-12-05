@@ -8,6 +8,6 @@ class JournalEntryRepository(Protocol):
     """Defines persistence operations for journals"""
 
 
-def get_journal(self, journal_id: UUID) -> Journal | None:
-    """Retrives a journal"""
+def get_journal_by_id(self, journal_id: UUID) -> Journal | None:
+    """Retrives a journal by its ID"""
     ...

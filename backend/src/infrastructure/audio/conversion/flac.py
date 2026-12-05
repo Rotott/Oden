@@ -4,6 +4,8 @@ import numpy as np
 import soundfile as sf
 from numpy.typing import NDArray
 
+from src.journal.domain.recording import AudioFormat
+
 
 def convert_pcm_to_flac(
     pcm_samples: NDArray[np.int16],
@@ -12,14 +14,13 @@ def convert_pcm_to_flac(
     """Encode signed 16-bit PCM samples as FLAC bytes."""
 
     validate_convert_pcm_to_flac_parameters(pcm_samples, sample_rate)
-
     buffer = BytesIO()
 
     sf.write(
         buffer,
         pcm_samples,
         samplerate=sample_rate,
-        format="FLAC",
+        format=AudioFormat.FLAC.value,
         subtype="PCM_16",
     )
 

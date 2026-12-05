@@ -11,7 +11,7 @@ class JournalEntryRepository(Protocol):
         """Persist a new journal entry."""
         ...
 
-    def get_entry(self, entry_id: UUID) -> JournalEntry | None:
+    def get_entry_by_ID(self, entry_id: UUID) -> JournalEntry | None:
         """Retrieve a journal entry by its ID."""
         ...
 

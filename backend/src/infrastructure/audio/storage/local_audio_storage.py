@@ -34,7 +34,6 @@ class LocalAudioStorage(RecordingStorage):
 
     def load(self, recording: Recording) -> bytes:
         """Retrieve an audio recording."""
-
         path: Path = self._get_path(recording)
         return path.read_bytes()
 
