@@ -16,7 +16,7 @@ def completed_transcription(
     """A transcription that has completed processing."""
     transcription.complete(
         generated_text="Today was a good day.",
-        model_name="whisper",
+        model_id="whisper",
         model_version="1.0",
     )
     return transcription

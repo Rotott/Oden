@@ -10,6 +10,8 @@ class AudioFormat(Enum):
     """Supported audio encoding formats."""
 
     FLAC = "flac"  # TODO [Add] test
+    WAV = "wav"  # TODO [Add] test
+    MP3 = "mp3"  # TODO [Add] test
 
 
 @dataclass

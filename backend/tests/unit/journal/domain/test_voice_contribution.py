@@ -11,8 +11,9 @@ from src.journal.domain.voice_contribution import VoiceContribution
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
 
 
-def test_voice_contribution_has_default_values(voice_contribution):
+def test_voice_contribution_has_default_values(voice_contribution: VoiceContribution):
     assert isinstance(voice_contribution, BaseContribution)
+    assert isinstance(voice_contribution, VoiceContribution)
     assert isinstance(voice_contribution.id, UUID)
     assert isinstance(voice_contribution.recording, Recording)
 
@@ -20,7 +21,9 @@ def test_voice_contribution_has_default_values(voice_contribution):
     assert isinstance(voice_contribution.created_at, datetime)
 
 
-def test_voice_contribution_accepts_recording(voice_contribution, recording):
+def test_voice_contribution_accepts_recording(
+    voice_contribution: VoiceContribution, recording: Recording
+):
     assert voice_contribution.recording is recording
 
 
@@ -31,7 +34,7 @@ def test_voice_contribution_accepts_transcription(
     assert voice_contribution_with_transcription.transcription is completed_transcription
 
 
-def test_voice_contribution_accepts_custom_id(recording):
+def test_voice_contribution_accepts_custom_id(recording: Recording):
     custom_id = uuid4()
 
     contribution = VoiceContribution(
@@ -48,8 +51,8 @@ def test_voice_contribution_accepts_custom_id(recording):
 
 
 def test_each_voice_contribution_gets_unique_id(
-    voice_contribution,
-    recording,
+    voice_contribution: VoiceContribution,
+    recording: Recording,
 ):
     second = VoiceContribution(recording=recording)
 
@@ -61,9 +64,7 @@ def test_each_voice_contribution_gets_unique_id(
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
 
 
-def test_voice_contribution_can_exist_without_transcription(
-    voice_contribution,
-):
+def test_voice_contribution_can_exist_without_transcription(voice_contribution: VoiceContribution):
     assert voice_contribution.transcription is None
 
 
@@ -81,13 +82,13 @@ def test_voice_contribution_can_exist_with_transcription(
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
 
 
-def test_voice_contribution_created_at_is_datetime(voice_contribution):
+def test_voice_contribution_created_at_is_datetime(voice_contribution: VoiceContribution):
     assert isinstance(voice_contribution.created_at, datetime)
 
 
 def test_voice_contributions_have_independent_timestamps(
-    voice_contribution,
-    recording,
+    voice_contribution: VoiceContribution,
+    recording: Recording,
 ):
     second = VoiceContribution(recording=recording)
 

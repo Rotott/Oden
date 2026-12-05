@@ -1,15 +1,17 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-import numpy as np
-from numpy.typing import NDArray
+from src.journal.domain.recording import AudioFormat
 
 
 @dataclass(frozen=True)
 class CreateVoiceEntryInput:
     """Input required to create a voice journal entry."""
 
-    pcm_samples: NDArray[np.int16]
+    audio_data: bytes
+    audio_format: AudioFormat  # TODO check the overlapp, is this the right datatype or should
+    # a new type for stt input be created
+    # --> can the assigned recrod audio format be reused here?
     sample_rate: int
     channel_count: int
     duration_seconds: float

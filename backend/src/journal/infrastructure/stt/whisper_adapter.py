@@ -1,6 +1,7 @@
 from src.journal.application.models.stt_input import STTInput
 from src.journal.application.models.stt_result import STTResult
 from src.journal.application.ports.stt_provider import STTError, STTProvider
+from src.journal.domain.recording import AudioFormat
 
 
 class WhisperAdapter(STTProvider):
@@ -18,11 +19,14 @@ class WhisperAdapter(STTProvider):
 
     def transcribe(self, audio: STTInput) -> STTResult:
         try:
-            # TODO Placeholder -> Replace this call with actual API call.
+            # TODO Placeholder -> Replace this call with actual convertions and API call.
+            pcm_samples = self.decode_audio(
+                audio.audio_data,
+                audio.audio_format,
+            )
+
             model_result = self._model.transcribe(
-                pcm_samples=audio.pcm_samples,
-                sample_rate=audio.sample_rate,
-                language=audio.language,
+                pcm_samples=pcm_samples,
             )
 
             return STTResult(
@@ -34,3 +38,7 @@ class WhisperAdapter(STTProvider):
 
         except Exception as exc:
             raise STTError("Speech-to-text processing failed.") from exc
+
+    def decode_audio(self, audio: bytes, audio_format: AudioFormat) -> bytes | None:
+        # Return needs   update, set to None for passing pyright, update this when implemented
+        pass

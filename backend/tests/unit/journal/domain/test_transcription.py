@@ -18,7 +18,7 @@ def test_transcription_has_default_values(transcription):
     assert transcription.transcribed_text is None
     assert transcription.user_corrected_text is None
 
-    assert transcription.model_name is None
+    assert transcription.model_id is None
     assert transcription.model_version is None
 
     assert transcription.created_at is not None
@@ -118,12 +118,12 @@ def test_mark_processing_updates_timestamp(transcription):
 def test_complete_updates_transcription_data(transcription):
     transcription.complete(
         generated_text="Hello world",
-        model_name="whisper",
+        model_id="whisper_id",
         model_version="1.0",
     )
 
     assert transcription.transcribed_text == "Hello world"
-    assert transcription.model_name == "whisper"
+    assert transcription.model_id == "whisper_id"
     assert transcription.model_version == "1.0"
     assert transcription.status == TranscriptionStatus.COMPLETED
     assert transcription.failure_reason is None
@@ -132,7 +132,7 @@ def test_complete_updates_transcription_data(transcription):
 def test_complete_accepts_missing_model_version(transcription):
     transcription.complete(
         generated_text="Hello world",
-        model_name="whisper",
+        model_id="whisper_id",
     )
 
     assert transcription.model_version is None
@@ -141,7 +141,7 @@ def test_complete_accepts_missing_model_version(transcription):
 def test_complete_clears_previous_failure_reason(failed_transcription):
     failed_transcription.complete(
         generated_text="Successfully transcribed",
-        model_name="whisper",
+        model_id="whisper_id",
     )
 
     assert failed_transcription.status == TranscriptionStatus.COMPLETED
@@ -153,7 +153,7 @@ def test_complete_updates_timestamp(transcription):
 
     transcription.complete(
         generated_text="Hello world",
-        model_name="whisper",
+        model_id="whisper_id",
     )
 
     assert transcription.updated_at >= previous_updated_at
