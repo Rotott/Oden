@@ -16,10 +16,21 @@ def completed_transcription(
     """A transcription that has completed processing."""
     transcription.complete(
         generated_text="Today was a good day.",
-        model_name="whisper",
+        model_id="whisper",
         model_version="1.0",
     )
     return transcription
+
+
+@pytest.fixture
+def created_completed_transcription() -> Transcription:
+    """A completed transcription created using create_completed()."""
+    return Transcription.create_completed(
+        transcription_language=None,
+        generated_text="Hello world",
+        model_id="whisper_id",
+        model_version="1.0",
+    )
 
 
 @pytest.fixture

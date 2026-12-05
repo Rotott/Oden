@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from src.journal.domain.recording import Recording
+from src.journal.domain.recording import AudioFormat, Recording
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
 # Initialization and required attributes
@@ -9,10 +9,10 @@ from src.journal.domain.recording import Recording
 
 
 def test_recording_has_expected_attributes(recording):
-    assert recording.storage_key == "recordings/test-recording.wav"
     assert recording.duration_seconds == 120.5
     assert recording.sample_rate == 44100
-    assert recording.audio_format == "wav"
+    assert recording.channel_count == 1
+    assert recording.audio_format == AudioFormat.WAV
 
 
 def test_recording_has_default_values(recording):
@@ -22,18 +22,13 @@ def test_recording_has_default_values(recording):
 
 
 def test_recording_gets_unique_id():
-    first = Recording(
-        storage_key="recordings/first.wav",
-        duration_seconds=10.0,
-        sample_rate=44100,
-        audio_format="wav",
-    )
+    first = Recording(duration_seconds=10.0, sample_rate=44100, channel_count=1, audio_format=AudioFormat.WAV)
 
     second = Recording(
-        storage_key="recordings/second.wav",
         duration_seconds=10.0,
         sample_rate=44100,
-        audio_format="wav",
+        channel_count=1,
+        audio_format=AudioFormat.WAV,
     )
 
     assert first.id != second.id
@@ -46,17 +41,17 @@ def test_recording_gets_unique_id():
 
 def test_recordings_get_independent_timestamps():
     first = Recording(
-        storage_key="recordings/first.wav",
         duration_seconds=10.0,
         sample_rate=44100,
-        audio_format="wav",
+        channel_count=1,
+        audio_format=AudioFormat.WAV,
     )
 
     second = Recording(
-        storage_key="recordings/second.wav",
         duration_seconds=10.0,
         sample_rate=44100,
-        audio_format="wav",
+        channel_count=1,
+        audio_format=AudioFormat.WAV,
     )
 
     assert first.created_at is not second.created_at
