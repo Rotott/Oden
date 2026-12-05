@@ -9,9 +9,7 @@ from src.journal.domain.recording import AudioFormat, Recording
 class LocalAudioStorage(RecordingStorage):
     """Local filesystem implementation of the RecordingStorage protocol."""
 
-    DEFAULT_AUDIO_STORAGE_PATH: Final[Path] = Path(
-        "data/private/audio/recordings"
-    )  # TODO Refactor to use config instead
+    DEFAULT_AUDIO_STORAGE_PATH: Final[Path] = Path("data/private/audio/recordings")  # TODO Refactor to use config instead
 
     def __init__(self, root_dir: Path = DEFAULT_AUDIO_STORAGE_PATH) -> None:
         self._root_dir = root_dir

@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from src.journal.domain.language import SupportedSTTLanguage
 from src.journal.domain.transcription import (
     Transcription,
     TranscriptionStatus,
@@ -157,6 +158,45 @@ def test_complete_updates_timestamp(transcription):
     )
 
     assert transcription.updated_at >= previous_updated_at
+
+
+# *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
+# create_completed()
+# *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
+
+
+def test_create_completed_returns_transcription():
+    transcription = Transcription.create_completed(
+        transcription_language=SupportedSTTLanguage.ENGLISH,
+        generated_text="Hello world",
+        model_id="whisper_id",
+        model_version="1.0",
+    )
+
+    assert isinstance(transcription, Transcription)
+
+
+def test_create_completed_initializes_transcription_language():
+    transcription = Transcription.create_completed(
+        transcription_language=SupportedSTTLanguage.ENGLISH,
+        generated_text="Hello world",
+        model_id="whisper_id",
+        model_version="1.0",
+    )
+
+    assert transcription.transcription_language == SupportedSTTLanguage.ENGLISH
+
+
+def test_create_completed_sets_expected_values(created_completed_transcription):
+    assert created_completed_transcription.transcribed_text == "Hello world"
+    assert created_completed_transcription.model_id == "whisper_id"
+    assert created_completed_transcription.model_version == "1.0"
+    assert created_completed_transcription.status == TranscriptionStatus.COMPLETED
+    assert created_completed_transcription.failure_reason is None
+
+
+def test_create_completed_accepts_missing_transcription_language(created_completed_transcription):
+    assert created_completed_transcription.transcription_language is None
 
 
 # *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*

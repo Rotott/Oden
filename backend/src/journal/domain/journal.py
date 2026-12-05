@@ -13,9 +13,7 @@ class Journal:
     name: str = "My Journal"  # Default value
 
     folders: list[Folder] = field(default_factory=list)  # TODO placeholder for db impl.
-    unsorted_entries: list[JournalEntry] = field(
-        default_factory=list
-    )  # TODO placeholder for db impl. |
+    unsorted_entries: list[JournalEntry] = field(default_factory=list)  # TODO placeholder for db impl. |
     # TODO TBD if entries should be replaced with a default/unasigned folder
     # TODO --> can add one default folder (eg. folders[0]) and remove entries and sub func.
 

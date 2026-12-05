@@ -68,11 +68,9 @@ class Transcription:
         model_version: str,
     ) -> "Transcription":
         """Create and return a completed transcription with the given language, text, and model metadata."""
-        
+
         transcription: Transcription = cls(transcription_language=transcription_language)
-        transcription.complete(
-            generated_text=generated_text, model_id=model_id, model_version=model_version
-        )
+        transcription.complete(generated_text=generated_text, model_id=model_id, model_version=model_version)
         return transcription
 
     def mark_failed(self, reason: str) -> None:

@@ -17,6 +17,4 @@ def recording() -> Recording:
 @pytest.fixture
 def short_recording() -> Recording:
     """A short 5sek audio recording."""
-    return Recording(
-        duration_seconds=5.0, sample_rate=22050, channel_count=1, audio_format=AudioFormat.MP3
-    )
+    return Recording(duration_seconds=5.0, sample_rate=22050, channel_count=1, audio_format=AudioFormat.MP3)

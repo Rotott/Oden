@@ -21,9 +21,7 @@ def test_voice_contribution_has_default_values(voice_contribution: VoiceContribu
     assert isinstance(voice_contribution.created_at, datetime)
 
 
-def test_voice_contribution_accepts_recording(
-    voice_contribution: VoiceContribution, recording: Recording
-):
+def test_voice_contribution_accepts_recording(voice_contribution: VoiceContribution, recording: Recording):
     assert voice_contribution.recording is recording
 
 

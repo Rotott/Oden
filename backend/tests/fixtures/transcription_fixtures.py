@@ -23,6 +23,17 @@ def completed_transcription(
 
 
 @pytest.fixture
+def created_completed_transcription() -> Transcription:
+    """A completed transcription created using create_completed()."""
+    return Transcription.create_completed(
+        transcription_language=None,
+        generated_text="Hello world",
+        model_id="whisper_id",
+        model_version="1.0",
+    )
+
+
+@pytest.fixture
 def corrected_transcription(
     completed_transcription: Transcription,
 ) -> Transcription:

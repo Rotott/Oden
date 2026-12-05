@@ -22,9 +22,7 @@ def test_recording_has_default_values(recording):
 
 
 def test_recording_gets_unique_id():
-    first = Recording(
-        duration_seconds=10.0, sample_rate=44100, channel_count=1, audio_format=AudioFormat.WAV
-    )
+    first = Recording(duration_seconds=10.0, sample_rate=44100, channel_count=1, audio_format=AudioFormat.WAV)
 
     second = Recording(
         duration_seconds=10.0,

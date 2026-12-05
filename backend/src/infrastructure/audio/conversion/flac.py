@@ -26,9 +26,7 @@ def convert_pcm_to_flac(
     return buffer.getvalue()
 
 
-def validate_convert_pcm_to_flac_parameters(
-    pcm_samples: NDArray[np.int16], sample_rate: int
-) -> bool:
+def validate_convert_pcm_to_flac_parameters(pcm_samples: NDArray[np.int16], sample_rate: int) -> bool:
     if sample_rate <= 0:
         raise ValueError("Sample rate must be positive.")
 
