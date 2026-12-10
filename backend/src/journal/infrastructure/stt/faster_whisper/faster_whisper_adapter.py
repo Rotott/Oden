@@ -4,8 +4,8 @@ from src.journal.application.ports.stt_provider import STTError, STTProvider
 from src.journal.domain.recording import AudioFormat
 
 
-class WhisperAdapter(STTProvider):
-    """Adapts a Whisper implementation to ODEN's STT interface."""
+class FasterWhisperAdapter(STTProvider):
+    """Adapts a Whisper implementation to ODEN's STT interface.""" #TODO upd. docs (refactor: WhisperAdapter-->FasterWhisperAdapter)
 
     def __init__(
         self,
