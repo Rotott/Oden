@@ -8,6 +8,6 @@ class STTResult:
     """Defines the standardized output returned by an STT provider."""
 
     text: str
-    model_id: str  # TODO / TBD rename to, alt. rename to : modle_name ?
+    model_id: str
     model_version: str
     language: Language | None = None

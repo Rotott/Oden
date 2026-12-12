@@ -9,9 +9,9 @@ from src.journal.domain.utils import utc_now
 class AudioFormat(Enum):
     """Supported audio encoding formats."""
 
-    FLAC = "flac"  # TODO [Add] test
-    WAV = "wav"  # TODO [Add] test
-    MP3 = "mp3"  # TODO [Add] test
+    FLAC = "flac"
+    WAV = "wav"
+    MP3 = "mp3"
 
 
 @dataclass

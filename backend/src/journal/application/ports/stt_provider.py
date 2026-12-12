@@ -1,4 +1,4 @@
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from src.journal.application.models.stt_input import STTInput
 from src.journal.application.models.stt_result import STTResult
@@ -8,6 +8,7 @@ class STTError(Exception):
     """Base exception for STT processing failures."""
 
 
+@runtime_checkable
 class STTProvider(Protocol):
     """Port defining the application-facing STT interface."""
 
@@ -18,6 +19,3 @@ class STTProvider(Protocol):
         """
 
         ...
-
-
-# TODO: Add tests for this port

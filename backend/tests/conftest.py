@@ -9,4 +9,5 @@ pytest_plugins = [
     "tests.fixtures.voice_contribution_fixtures",
     "tests.fixtures.local_audio_storage_fixtures",
     "tests.fixtures.voice_journal_entry_creation_service_fixtures",
+    "tests.fixtures.faster_whisper_fixtures",
 ]
