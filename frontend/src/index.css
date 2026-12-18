@@ -2,10 +2,57 @@
   font-family: Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  /* Foundation */
+  --color-background: #151b19;
+  --color-surface: #1d2723;
+  --color-surface-elevated: #26332d;
+  --color-forest: #202b25;
+  --color-charcoal: #303633;
+  --color-border: #35423b;
+
+  /* Brand */
+  --color-primary: #a3b89f;
+  --color-primary-hover: #b9ccb4;
+  --color-secondary: #719c91;
+
+  /* Accents */
+  --color-copper: #c07c3f;
+  --color-orange: #ce8946;
+  --color-amber: #d6ad70;
+
+  /* Typography */
+  --color-text: #e8e9df;
+  --color-text-muted: #a0aaa0;
+  --color-text-neutral: #b6b9b2;
+
+  /* Status */
+  --color-success: #a3b89f;
+  --color-warning: #d6ad70;
+  --color-error: #d47f78;
+}
+
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
+  background-color: var(--color-background);
+  color: var(--color-text);
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+}
+
+p {
+  color: var(--color-text-neutral);
 }
