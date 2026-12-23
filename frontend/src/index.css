@@ -3,37 +3,67 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  /* Foundation */
-  --color-background: #151b19;
-  --color-surface: #1d2723;
-  --color-surface-elevated: #26332d;
-  --color-forest: #202b25;
-  --color-charcoal: #303633;
-  --color-border: #35423b;
+  /* Lifted dark forest tokens (wider value steps than before) */
+  --color-background: #0d1411;
+  --color-surface: #1b2722;
+  --color-surface-elevated: #273831;
+  --color-forest: #121b17;
+  --color-charcoal: #141916;
+  --color-border: #374d43;
 
-  /* Brand */
-  --color-primary: #a3b89f;
-  --color-primary-hover: #b9ccb4;
-  --color-secondary: #719c91;
+  /* Copper brand */
+  --color-primary: #c07c3f;
+  --color-primary-hover: #d28e50;
+  --color-primary-soft: rgba(192, 124, 63, 0.18);
+  --color-amber: #dfb478;
+  --color-secondary: #6f9486;
+  --color-sage-soft: rgba(111, 148, 134, 0.16);
 
-  /* Accents */
-  --color-copper: #c07c3f;
-  --color-orange: #ce8946;
-  --color-amber: #d6ad70;
-
-  /* Typography */
-  --color-text: #e8e9df;
-  --color-text-muted: #a0aaa0;
-  --color-text-neutral: #b6b9b2;
+  /* Text */
+  --color-text: #eef1ea;
+  --color-text-muted: #a3b1a8;
+  --color-text-neutral: #c8d2cb;
 
   /* Status */
-  --color-success: #a3b89f;
+  --color-success: #7fa893;
   --color-warning: #d6ad70;
   --color-error: #d47f78;
 }
 
+/* Optional warm cream / field-notebook mode (toggle via data-theme="cream" on <html>) 
+
+Cream mode: document.documentElement.dataset.theme = 'cream'
+Back to lifted dark mode: delete document.documentElement.dataset.theme
+
+*/
+:root[data-theme='cream'] {
+  --color-background: #e8e1d2;
+  --color-surface: #f4efe6;
+  --color-surface-elevated: #ece5d8;
+  --color-forest: #e3dccb;
+  --color-charcoal: #f7f3eb;
+  --color-border: #c8beaa;
+
+  --color-primary: #b56d2d;
+  --color-primary-hover: #9f5d22;
+  --color-primary-soft: rgba(181, 109, 45, 0.14);
+  --color-amber: #8d521e;
+  --color-secondary: #2f5243;
+  --color-sage-soft: rgba(47, 82, 67, 0.12);
+
+  --color-text: #182620;
+  --color-text-muted: #5b6860;
+  --color-text-neutral: #2d3d35;
+
+  --color-success: #2f6b52;
+  --color-warning: #9c6221;
+  --color-error: #b84a39;
+}
+
 /* Global reset */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;

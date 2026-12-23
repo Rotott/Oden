@@ -23,7 +23,9 @@
   border-radius: 8px;
   text-decoration: none;
   color: var(--color-text-muted);
-  transition: background-color 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .navsidebar-link:hover {
@@ -32,6 +34,7 @@
 }
 
 .navsidebar-link.active {
-  background-color: var(--color-primary);
-  color: var(--color-background);
+  background-color: var(--color-primary-soft);
+  color: var(--color-amber);
+  border: 1px solid rgba(192, 124, 63, 0.35);
 }
