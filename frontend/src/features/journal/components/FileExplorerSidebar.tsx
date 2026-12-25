@@ -12,9 +12,11 @@ function FileExplorerSidebar({ items }: Props) {
       <div className="sidebar-header">
         <h3>Explorer</h3>
       </div>
+      <div className="file-list">
       {items.map((item) => (
         <FileExplorerItem key={item.id} item={item} />
       ))}
+      </div>
     </aside>
   );
 }
