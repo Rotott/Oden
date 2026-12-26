@@ -1,10 +1,7 @@
 import type { Entry, Folder, Item } from '../types/fileExplorer';
 
-//TODO ADD FUNCTION DOCS 
-export function findFolderById(
-  items: Item[],
-  folderId: string,
-): Folder | null {
+//TODO ADD FUNCTION DOCS
+export function findFolderById(items: Item[], folderId: string): Folder | null {
   for (const item of items) {
     if (item.type !== 'folder') continue;
 
@@ -12,7 +9,7 @@ export function findFolderById(
       return item;
     }
 
-    const found:Folder|null = findFolderById(item.children, folderId);
+    const found: Folder | null = findFolderById(item.children, folderId);
 
     if (found) {
       return found;
@@ -22,18 +19,15 @@ export function findFolderById(
   return null;
 }
 
-//TODO ADD FUNCTION DOCS 
-export function findEntryById(
-  items: Item[],
-  entryId: string,
-): Entry | null {
+//TODO ADD FUNCTION DOCS
+export function findEntryById(items: Item[], entryId: string): Entry | null {
   for (const item of items) {
     if (item.type === 'entry' && item.id === entryId) {
       return item;
     }
 
     if (item.type === 'folder') {
-      const found:Entry|null = findEntryById(item.children, entryId);
+      const found: Entry | null = findEntryById(item.children, entryId);
 
       if (found) {
         return found;
@@ -44,22 +38,22 @@ export function findEntryById(
   return null;
 }
 
-//TODO ADD FUNCTION DOCS 
+//TODO ADD FUNCTION DOCS
 export function findFolderPath(
   items: Item[],
   folderId: string,
-  currentPath: Folder[] = [],
+  currentPath: Folder[] = []
 ): Folder[] | null {
   for (const item of items) {
     if (item.type !== 'folder') continue;
 
-    const nextPath:Folder[] = [...currentPath, item];
+    const nextPath: Folder[] = [...currentPath, item];
 
     if (item.id === folderId) {
       return nextPath;
     }
 
-    const found:Folder[]|null = findFolderPath(item.children, folderId, nextPath);
+    const found: Folder[] | null = findFolderPath(item.children, folderId, nextPath);
 
     if (found) {
       return found;

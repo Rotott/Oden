@@ -1,17 +1,27 @@
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../config/routes';
 import FileExplorerSidebar from '../features/journal/components/FileExplorerSidebar';
 import FileExplorerContent from '../features/journal/components/FileExplorerContent';
-import type { Item } from '../features/journal/types/fileExplorer';
+import EntryPanel from '../features/journal/components/EntryPanel';
+import type { Entry, Folder, Item } from '../features/journal/types/fileExplorer';
+import {
+  findEntryById,
+  findFolderById,
+  findFolderPath,
+} from '../features/journal/utils/fileExplorerUtils';
 import './JournalPage.css';
-
 const tempItems: Item[] = [
   {
     id: '1',
     type: 'folder',
     name: 'TODO',
     children: [
-      { id: '2', type: 'entry', name: 'Things to do this week' },
+      {
+        id: '2',
+        type: 'entry',
+        name: 'Things to do this week LOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOONNNG',
+      },
       { id: '3', type: 'entry', name: 'Upcoming appointments' },
       { id: '4', type: 'entry', name: 'Weekend plans' },
       { id: '5', type: 'entry', name: 'Long-term goals' },
@@ -110,24 +120,137 @@ const tempItems: Item[] = [
     name: 'A few thoughts about today',
   },
 ];
-
 function JournalPage() {
   const navigate = useNavigate();
 
+  const [currentFolderId, setCurrentFolderId] = useState<string | null>(null);
+  const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
+  const [expandedFolderIds, setExpandedFolderIds] = useState<Set<string>>(new Set());
+  const [isEntryPanelExpanded, setIsEntryPanelExpanded] = useState(false);
+
+  const currentFolder = currentFolderId ? findFolderById(tempItems, currentFolderId) : null;
+
+  // If the current folder cannot be found, fall back to the root.
+  const visibleItems = currentFolder?.children ?? tempItems;
+
+  const breadcrumbs = currentFolderId ? (findFolderPath(tempItems, currentFolderId) ?? []) : [];
+
+  const selectedEntry = useMemo(
+    () => (selectedEntryId ? findEntryById(tempItems, selectedEntryId) : null),
+    [selectedEntryId]
+  );
+
+  const handleEntrySelect = (entry: Entry) => {
+    setSelectedEntryId(entry.id);
+    setIsEntryPanelExpanded(false);
+  };
+
+  const handleFolderToggle = (folder: Folder) => {
+    setExpandedFolderIds((previous) => {
+      const next = new Set(previous);
+
+      if (next.has(folder.id)) {
+        next.delete(folder.id);
+      } else {
+        next.add(folder.id);
+      }
+
+      return next;
+    });
+  };
+
+  const handleFolderNavigate = (folder: Folder) => {
+    setCurrentFolderId(folder.id);
+
+    // Keep the entire path to the current folder expanded in the sidebar.
+    const folderPath = findFolderPath(tempItems, folder.id) ?? [];
+
+    setExpandedFolderIds((previous) => {
+      const next = new Set(previous);
+
+      folderPath.forEach((pathFolder) => {
+        next.add(pathFolder.id);
+      });
+
+      return next;
+    });
+  };
+
+  const handleBreadcrumbNavigate = (folder: Folder | null) => {
+    setCurrentFolderId(folder?.id ?? null);
+  };
+
+  const handleCloseEntryPanel = () => {
+    setSelectedEntryId(null);
+    setIsEntryPanelExpanded(false);
+  };
+
   return (
     <div className="journal-page">
-      <div className="journal-main">
-        <h1 className="journal-header">All entries</h1>
-        <button className="new-entry-btn" onClick={() => navigate(ROUTES.RECORDING)}>
-          New entry{' '}
-        </button>
+      <main className="journal-main">
+        <div className="journal-header-row">
+          <h1 className="journal-header">{currentFolder?.name ?? 'All entries'}</h1>
+
+          <button
+            type="button"
+            className="new-entry-btn"
+            onClick={() => navigate(ROUTES.RECORDING)}
+          >
+            New entry
+          </button>
+        </div>
+
+        <nav className="journal-breadcrumbs" aria-label="Breadcrumb">
+          <button
+            type="button"
+            onClick={() => handleBreadcrumbNavigate(null)}
+            className={!currentFolder ? 'is-current' : ''}
+          >
+            All entries
+          </button>
+
+          {breadcrumbs.map((folder, index) => (
+            <span className="breadcrumb-segment" key={folder.id}>
+              <span className="breadcrumb-separator" aria-hidden="true">
+                /
+              </span>
+
+              <button
+                type="button"
+                onClick={() => handleBreadcrumbNavigate(folder)}
+                className={index === breadcrumbs.length - 1 ? 'is-current' : ''}
+              >
+                {folder.name}
+              </button>
+            </span>
+          ))}
+        </nav>
 
         <div className="journal-content">
-          <FileExplorerContent items={tempItems} />
+          <FileExplorerContent
+            items={visibleItems}
+            selectedEntryId={selectedEntryId}
+            onEntrySelect={handleEntrySelect}
+            onFolderNavigate={handleFolderNavigate}
+          />
         </div>
-      </div>
-
-      <FileExplorerSidebar items={tempItems} />
+      </main>
+      {selectedEntry && (
+        <EntryPanel
+          entry={selectedEntry}
+          expanded={isEntryPanelExpanded}
+          onClose={handleCloseEntryPanel}
+          onToggleExpanded={() => setIsEntryPanelExpanded((previous) => !previous)}
+        />
+      )}
+      <FileExplorerSidebar
+        items={tempItems}
+        selectedEntryId={selectedEntryId}
+        expandedFolderIds={expandedFolderIds}
+        onEntrySelect={handleEntrySelect}
+        onFolderToggle={handleFolderToggle}
+        onFolderNavigate={handleFolderNavigate}
+      />
     </div>
   );
 }

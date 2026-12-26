@@ -1,5 +1,7 @@
 import type { Entry } from '../types/fileExplorer';
+import { Expand, Shrink } from 'lucide-react';
 
+import './EntryPanel.css';
 type Props = {
   entry: Entry;
   expanded: boolean;
@@ -7,12 +9,7 @@ type Props = {
   onToggleExpanded: () => void;
 };
 
-function EntryPanel({
-  entry,
-  expanded,
-  onClose,
-  onToggleExpanded,
-}: Props) {
+function EntryPanel({ entry, expanded, onClose, onToggleExpanded }: Props) {
   return (
     <section
       className={`entry-panel ${expanded ? 'entry-panel-expanded' : ''}`}
@@ -28,25 +25,17 @@ function EntryPanel({
             aria-label={expanded ? 'Collapse entry panel' : 'Expand entry panel'}
             title={expanded ? 'Collapse' : 'Expand'}
           >
-            {expanded ? '↙' : '↗'}
+            {expanded ? <Shrink /> : <Expand />}
           </button>
-          /*todo look into whether to keep, change or remove icons */
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close entry panel"
-            title="Close"
-          >
+          <button type="button" onClick={onClose} aria-label="Close entry panel" title="Close">
             ×
           </button>
         </div>
       </header>
 
       <div className="entry-panel-content">
-        <p className="entry-panel-placeholder">
-          Entry details and content will be displayed here.
-        </p>
+        <p className="entry-panel-placeholder">Entry details and content will be displayed here.</p>
       </div>
     </section>
   );

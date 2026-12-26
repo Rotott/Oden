@@ -1,4 +1,4 @@
-import type { Item,Entry, Folder} from '../types/fileExplorer';
+import type { Item, Entry, Folder } from '../types/fileExplorer';
 import FileExplorerList from './FileExplorerList';
 
 type Props = {
@@ -8,12 +8,7 @@ type Props = {
   onFolderNavigate: (folder: Folder) => void;
 };
 
-function FileExplorerContent({
-  items,
-  selectedEntryId,
-  onEntrySelect,
-  onFolderNavigate,
-}: Props) {
+function FileExplorerContent({ items, selectedEntryId, onEntrySelect, onFolderNavigate }: Props) {
   return (
     <div className="file-content">
       <FileExplorerList

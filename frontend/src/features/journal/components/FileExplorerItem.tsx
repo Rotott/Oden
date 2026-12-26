@@ -1,5 +1,6 @@
 import type { Entry, Folder, Item } from '../types/fileExplorer';
 import FileExplorerList from './FileExplorerList';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import './FileExplorerItem.css';
 
 type Props = {
@@ -46,14 +47,15 @@ function FileExplorerItem({
   return (
     <div className={`file-item-container file-item-${variant}`}>
       <button
-        type="button" /* todo why is type needed */
+        type="button"
+
         className={[
           'file-item',
           isFolder ? 'file-item-folder' : 'file-item-entry',
           isSelected ? 'is-selected' : '',
         ]
           .filter(Boolean)
-          .join(' ')}/*todo how dose this work */
+          .join(' ')}
         title={item.name}
         onClick={handleClick}
         onDoubleClick={handleDoubleClick}
@@ -62,10 +64,13 @@ function FileExplorerItem({
       >
         {isFolder && (
           <span className="file-item-chevron" aria-hidden="true">
-            {variant === 'sidebar' ? (isExpanded ? '▾' : '▸') : '▸'}
+            {isFolder && isExpanded && variant === 'sidebar' ? (
+              <ChevronDown />
+            ) : (
+              <ChevronRight />
+            )}{' '}
           </span>
-        )} 
-        /*todo remove/add actual icons? */
+        )}
 
         <span className="file-item-name">{item.name}</span>
       </button>

@@ -1,4 +1,4 @@
-import type { Item,Entry, Folder} from '../types/fileExplorer';
+import type { Item, Entry, Folder } from '../types/fileExplorer';
 import FileExplorerList from './FileExplorerList';
 import './FileExplorerSidebar.css';
 

@@ -1,4 +1,4 @@
-import type {  Item, Entry, Folder} from '../types/fileExplorer';
+import type { Item, Entry, Folder } from '../types/fileExplorer';
 import FileExplorerItem from './FileExplorerItem';
 
 type Props = {
