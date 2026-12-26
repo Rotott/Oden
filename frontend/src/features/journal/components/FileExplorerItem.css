@@ -1,0 +1,88 @@
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.file-list-sidebar {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 12px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.file-list-content {
+  width: 100%;
+  padding: 8px 0;
+}
+
+.file-item-container {
+  min-width: 0;
+  width: 100%;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-neutral);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.file-item:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-text);
+}
+
+.file-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.file-item.is-selected {
+  background-color: var(--color-primary-soft);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.file-item-chevron {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 14px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.file-item-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.file-item-children {
+  min-width: 0;
+  padding-left: 14px;
+}
+
+.file-item-children > .file-list {
+  padding: 2px 0;
+}
+
+.file-item-content {
+  /* Main content rows can be styled independently later. */
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import VoiceRecorder from '../features/journal/components/VoiceRecorder';
+import VoiceRecorder from '../features/journal/components/recording/VoiceRecorder';
 import './RecordingPage.css';
 
 function RecordingPage() {

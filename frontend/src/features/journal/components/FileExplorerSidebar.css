@@ -27,38 +27,3 @@
   color: var(--color-text-muted);
 }
 
-.file-list {
-  flex: 1;
-  min-height: 0;
-  padding: 8px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-}
-
-.file-item {
-  display: flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  color: var(--color-text-neutral);
-  cursor: pointer;
-  min-width: 0;
-}
-
-.file-item-name {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-/*todo/tbd create custom hover tooltip?*/
-
-.file-item:hover {
-  background-color: var(--color-primary-soft);
-  color: var(--color-text);
-}
