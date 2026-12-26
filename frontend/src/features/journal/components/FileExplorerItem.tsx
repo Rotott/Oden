@@ -1,33 +1,34 @@
 import { useState } from 'react';
 import type { Item } from '../types/fileExplorer';
+import FileExplorerList from './FileExplorerList';
 
-type Prop = {
+type Props = {
   item: Item;
+  variant: 'sidebar' | 'content';
 };
 
-function FileExplorerItem({ item }: Prop) {
+function FileExplorerItem({ item, variant }: Props) {
   const [expanded, setExpanded] = useState(false);
 
-  if (item.type == 'entry') {
-    return <div className="file-item" title={item.name}> <span className='file-item-name'>{item.name}</span></div>;
-  }
+  const isFolder = item.type === 'folder';
 
   return (
-    <div>
+    <div className={`file-item-container file-item-${variant}`}>
       <div
         className="file-item"
+        title={item.name}
         onClick={() => {
-          setExpanded(!expanded);
+          if (isFolder) {
+            setExpanded((prev) => !prev);
+          }
         }}
       >
-        {item.name}
+        <span className="file-item-name">{item.name}</span>
       </div>
 
-      {expanded && (
-        <div style={{ paddingLeft: 16 }}>
-          {item.children.map((child) => (
-            <FileExplorerItem key={child.id} item={child} />
-          ))}
+      {isFolder && expanded && (
+        <div className="file-item-children">
+          <FileExplorerList items={item.children} variant={variant} />
         </div>
       )}
     </div>

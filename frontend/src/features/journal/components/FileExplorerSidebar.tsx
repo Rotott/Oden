@@ -1,5 +1,5 @@
 import type { Item } from '../types/fileExplorer';
-import FileExplorerItem from './FileExplorerItem';
+import FileExplorerList from './FileExplorerList';
 import './FileExplorerSidebar.css';
 
 type Props = {
@@ -12,11 +12,8 @@ function FileExplorerSidebar({ items }: Props) {
       <div className="sidebar-header">
         <h3>Explorer</h3>
       </div>
-      <div className="file-list">
-      {items.map((item) => (
-        <FileExplorerItem key={item.id} item={item} />
-      ))}
-      </div>
+
+      <FileExplorerList items={items} variant="sidebar" />
     </aside>
   );
 }
