@@ -1,7 +1,7 @@
 import type { Entry } from '../types/fileExplorer';
 import { Expand, Shrink } from 'lucide-react';
-
 import './EntryPanel.css';
+
 type Props = {
   entry: Entry;
   expanded: boolean;

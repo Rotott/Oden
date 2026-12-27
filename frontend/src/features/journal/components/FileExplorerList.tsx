@@ -20,9 +20,23 @@ function FileExplorerList({
   onFolderToggle,
   onFolderNavigate,
 }: Props) {
+  const sortedItems = [...items].sort((a, b) => {
+    const aIsFolderAndBIsNot = a.type === 'folder' && b.type !== 'folder';
+    const bIsFolderAndAIsNot = a.type !== 'folder' && b.type === 'folder';
+
+    if (aIsFolderAndBIsNot) {
+      return -1;
+    }
+    if (bIsFolderAndAIsNot) {
+      return 1;
+    }
+
+    return 0;
+  });
+
   return (
     <div className={`file-list file-list-${variant}`}>
-      {items.map((item) => (
+      {sortedItems.map((item) => (
         <FileExplorerItem
           key={item.id}
           item={item}
