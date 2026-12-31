@@ -158,15 +158,35 @@ npm ci
 
 Backend and frontend development environments are managed independently.
 
-#### Beckend
+#### Backend
 Navigate to and run commands from the **backend/** directory.
+
+The server will be available at: http://127.0.0.1:8000/api/v1/
+
+FastAPI's interactive documentation will be available at: http://127.0.0.1:8000/docs
+
 ```bash
 # Check Python version
 uv run python --version
+
+# Start the development server
+uv run uvicorn src.api.main:app --reload
+
 # Run automated tests
 uv run pytest
-```
 
+# Run Ruff linting
+uv run ruff check 
+
+# Check formatting
+uv run ruff format --check 
+
+# Automatically format code
+uv run ruff format 
+
+# Run type checking
+uv run pyright
+```
 
 #### Frontend
 Navigate to and run commands from the **frontend/** directory.
@@ -204,9 +224,6 @@ npm run build
 # Preview the production build locally
 npm run preview
 ```
-
-Application startup commands will be added as the backend and frontend entry points are implemented.
-
 
 
 ## Privacy
